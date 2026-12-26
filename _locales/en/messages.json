@@ -1,0 +1,83 @@
+{
+  "extensionName": {
+    "message": "Tempo — Video Speed Controller"
+  },
+  "extensionDescription": {
+    "message": "Remembers your video speed and applies it to every video, on every play."
+  },
+  "actionTitle": {
+    "message": "Tempo — Video speed"
+  },
+  "loading": {
+    "message": "LOADING SETTINGS"
+  },
+  "ready": {
+    "message": "READY FOR EVERY VIDEO"
+  },
+  "off": {
+    "message": "SPEED CONTROL IS OFF"
+  },
+  "saved": {
+    "message": "Your choice is saved"
+  },
+  "saveFailed": {
+    "message": "Not saved. Open the Tempo panel again."
+  },
+  "readFailed": {
+    "message": "The settings can't be read. Open the Tempo panel again."
+  },
+  "powerHint": {
+    "message": "Turn speed control on or off"
+  },
+  "power": {
+    "message": "Speed control"
+  },
+  "speedPanel": {
+    "message": "Video speed"
+  },
+  "slower": {
+    "message": "Slower"
+  },
+  "faster": {
+    "message": "Faster"
+  },
+  "caption": {
+    "message": "Your speed. In every video."
+  },
+  "speed": {
+    "message": "Playback speed"
+  },
+  "presets": {
+    "message": "Preset speeds"
+  },
+  "options": {
+    "message": "Preferences"
+  },
+  "lock": {
+    "message": "Keep the speed"
+  },
+  "lockHint": {
+    "message": "Your speed comes back when a site resets it."
+  },
+  "pitch": {
+    "message": "Natural sound"
+  },
+  "pitchHint": {
+    "message": "The speed changes, the pitch of voices stays."
+  },
+  "everyPlay": {
+    "message": "Applied on every play."
+  },
+  "everyTab": {
+    "message": "Remembered for all tabs."
+  },
+  "shortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutStep": {
+    "message": "Faster / slower"
+  },
+  "shortcutReset": {
+    "message": "Normal speed"
+  }
+}

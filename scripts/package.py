@@ -12,7 +12,8 @@ if destination.exists():
     shutil.rmtree(str(destination))
 destination.mkdir(parents=True)
 files = ['manifest.json', 'settings.js', 'content.js', 'popup.html', 'popup.css', 'popup.js',
-         'README.md', 'README.tr.md', 'CONTRIBUTING.md', 'LICENSE', 'docs/images/tempo-popup.png']
+         'README.md', 'README.tr.md', 'CONTRIBUTING.md', 'LICENSE', 'docs/images/tempo-popup.png',
+         'docs/images/tempo-popup-tr.png', '_locales/en/messages.json', '_locales/tr/messages.json']
 files += ['icons/{}.png'.format(size) for size in (16, 32, 48, 128)]
 manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
 package = json.loads((root / 'package.json').read_text(encoding='utf-8'))

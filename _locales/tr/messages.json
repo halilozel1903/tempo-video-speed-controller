@@ -1,0 +1,83 @@
+{
+  "extensionName": {
+    "message": "Tempo — Video Speed Controller"
+  },
+  "extensionDescription": {
+    "message": "Seçtiğiniz video hızını hatırlar; her oynatmada ve yeni videoda otomatik uygular."
+  },
+  "actionTitle": {
+    "message": "Tempo — Video hızı"
+  },
+  "loading": {
+    "message": "AYARLAR YÜKLENİYOR"
+  },
+  "ready": {
+    "message": "TÜM VİDEOLAR İÇİN HAZIR"
+  },
+  "off": {
+    "message": "HIZ KONTROLÜ KAPALI"
+  },
+  "saved": {
+    "message": "Tercihin kaydedildi"
+  },
+  "saveFailed": {
+    "message": "Kaydedilemedi. Extension panelini yeniden aç."
+  },
+  "readFailed": {
+    "message": "Ayarlar okunamadı. Extension panelini yeniden aç."
+  },
+  "powerHint": {
+    "message": "Hız kontrolünü aç veya kapat"
+  },
+  "power": {
+    "message": "Hız kontrolü"
+  },
+  "speedPanel": {
+    "message": "Video hızı"
+  },
+  "slower": {
+    "message": "Hızı azalt"
+  },
+  "faster": {
+    "message": "Hızı artır"
+  },
+  "caption": {
+    "message": "Senin hızın. Her videoda."
+  },
+  "speed": {
+    "message": "Oynatma hızı"
+  },
+  "presets": {
+    "message": "Hazır hızlar"
+  },
+  "options": {
+    "message": "Tercihler"
+  },
+  "lock": {
+    "message": "Hızı koru"
+  },
+  "lockHint": {
+    "message": "Site sıfırlasa da seçtiğin hız devam etsin."
+  },
+  "pitch": {
+    "message": "Doğal ses"
+  },
+  "pitchHint": {
+    "message": "Hız değişsin, sesin tonu değişmesin."
+  },
+  "everyPlay": {
+    "message": "Her play'de otomatik uygulanır."
+  },
+  "everyTab": {
+    "message": "Tercihin tüm sekmeler için hatırlanır."
+  },
+  "shortcuts": {
+    "message": "Klavye kısayolları"
+  },
+  "shortcutStep": {
+    "message": "Hızı artır / azalt"
+  },
+  "shortcutReset": {
+    "message": "Normal hız"
+  }
+}

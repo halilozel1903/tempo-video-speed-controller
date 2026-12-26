@@ -42,6 +42,7 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 15px; heigh
 .remember { display: flex; gap: 10px; align-items: center; padding: 18px 0 13px; }
 .remember > span { display: grid; place-items: center; width: 27px; height: 27px; background: #211f2d; color: #b6a3e1; font-size: 20px; border-radius: 8px; }
 .remember p { margin: 0; font-size: 11px; line-height: 1.7; color: #c6bed6; }
+.remember p b { font-weight: inherit; }
 .remember p span { font-size: 10px; color: #8e879e; }
 details { border-top: 1px solid #262230; padding-top: 13px; }
 summary { display: flex; justify-content: space-between; font-size: 10px; color: #8e879e; cursor: pointer; list-style: none; }

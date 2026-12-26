@@ -1,16 +1,18 @@
 # Tempo — Video Speed Controller
 
-**Seçtiğiniz video hızı, her oynatmada hatırlanır.** Tempo, video başladığında, devam ettiğinde veya değiştiğinde tercih ettiğiniz hızı yeniden uygulayan hafif bir Microsoft Edge extension'ıdır.
+**Seçtiğiniz video hızı, her oynatmada hatırlanır.** Tempo, video başladığında, devam ettiğinde veya değiştiğinde tercih ettiğiniz hızı yeniden uygulayan hafif bir Microsoft Edge ve Google Chrome extension'ıdır.
 
+[![CI](https://github.com/halilozel1903/tempo-video-speed-controller/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/tempo-video-speed-controller/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/halilozel1903/tempo-video-speed-controller)](https://github.com/halilozel1903/tempo-video-speed-controller/releases/latest)
 [![JitPack](https://jitpack.io/v/halilozel1903/tempo-video-speed-controller.svg)](https://jitpack.io/#halilozel1903/tempo-video-speed-controller)
 
 [English](README.md) · [Katkı rehberi](CONTRIBUTING.md) · [MIT lisansı](LICENSE)
 
 <p align="center">
-  <img src="docs/images/tempo-popup.png" alt="2× hız, hazır hız seçenekleri, hız kilidi ve doğal ses ayarlarını gösteren Tempo paneli" width="364">
+  <img src="docs/images/tempo-popup-tr.png" alt="2× hız, hazır hız seçenekleri, hız kilidi ve doğal ses ayarlarını gösteren Tempo paneli" width="364">
 </p>
 
-Tempo yerel olarak çalışır; hesap oluşturmayı gerektirmez ve çalışma zamanı bağımlılığı içermez. Arayüz Türkçedir.
+Tempo yerel olarak çalışır; hesap oluşturmayı gerektirmez ve çalışma zamanı bağımlılığı içermez. Arayüz Türkçe ve İngilizcedir; tarayıcının dilini kullanır.
 
 ## Özellikler
 
@@ -24,7 +26,7 @@ Tempo yerel olarak çalışır; hesap oluşturmayı gerektirmez ve çalışma za
 
 ## Kurulum
 
-Tempo şu anda Microsoft Edge Add-ons mağazasında yayınlanmamaktadır. Yerel olarak yükleyebilirsiniz:
+Tempo şu anda extension mağazalarında yayınlanmamaktadır. Yerel olarak yükleyebilirsiniz:
 
 1. [Son release'teki extension ZIP'ini indirin](https://github.com/halilozel1903/tempo-video-speed-controller/releases/latest) veya repoyu klonlayın:
 
@@ -33,12 +35,12 @@ Tempo şu anda Microsoft Edge Add-ons mağazasında yayınlanmamaktadır. Yerel 
    ```
 
 2. ZIP indirdiyseniz kalıcı bir klasöre çıkarın.
-3. Edge'de `edge://extensions` sayfasını açın.
+3. Edge'de `edge://extensions`, Chrome'da `chrome://extensions` sayfasını açın.
 4. **Geliştirici modu / Developer mode** seçeneğini etkinleştirin.
 5. **Paketlenmemiş öğe yükle / Load unpacked** ile `manifest.json` dosyasının bulunduğu klasörü seçin. Release ZIP'i için çıkarılan `tempo` klasörünü, clone için repo klasörünü kullanın.
 6. Açık video sekmelerini yenileyin. Kolay erişim için Tempo'yu araç çubuğuna sabitleyin.
 
-Kullanım için Node.js veya build adımı gerekmez. Edge'in extension'ı yükleyebilmesi için seçtiğiniz klasörü taşımayın veya silmeyin.
+Kullanım için Node.js veya build adımı gerekmez. Tarayıcının extension'ı yükleyebilmesi için seçtiğiniz klasörü taşımayın veya silmeyin.
 
 Ayrıntılar için [Microsoft'un yerel kurulum rehberine](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading) bakabilirsiniz.
 
@@ -70,15 +72,15 @@ macOS'te `Alt` yerine **Option (⌥)** kullanılır. Kısayollar metin alanları
 
 Tempo browsing history toplamaz, analytics göndermez ve uygulama kaynaklı ağ isteği yapmaz. Tercihler cihazınızda `chrome.storage.local` içinde saklanır; dış bir hizmetle eşitlenmez.
 
-Tek extension API izni **`storage`** iznidir. Videoları bulmak ve kontrol etmek için HTTP/HTTPS sayfalarında, eşleşen iframe'lerde ve izin verilen dosya URL'lerinde content script çalıştırır. Edge bu erişimi site verilerine erişim olarak gösterebilir. Site erişimini extension ayarlarından kısıtlayabilirsiniz.
+Tek extension API izni **`storage`** iznidir. Videoları bulmak ve kontrol etmek için HTTP/HTTPS sayfalarında, eşleşen iframe'lerde ve izin verilen dosya URL'lerinde content script çalıştırır. Tarayıcı bu erişimi site verilerine erişim olarak gösterebilir. Site erişimini extension ayarlarından kısıtlayabilirsiniz.
 
 Yalnızca HTML5 `<video>` elementleri kontrol edilir; bağımsız `<audio>` elementleri etkilenmez.
 
 ## Uyumluluk ve sınırlar
 
-Tempo, Microsoft Edge'deki standart HTML5 video player'larını hedefler ve Manifest V3 kullanır. Otomatik playback kontrolleri gerçek Edge browser'ında çalışır.
+Tempo, Microsoft Edge ve Google Chrome'daki (110 veya üstü) standart HTML5 video player'larını hedefler ve Manifest V3 kullanır. Otomatik playback kontrolleri gerçek Edge browser'ında çalışır.
 
-- `edge://` sayfaları ve extension mağazası gibi korumalı sayfalarda çalışmaz.
+- `edge://` ve `chrome://` sayfaları ve extension mağazası gibi korumalı sayfalarda çalışmaz.
 - Yerel dosyalar için extension ayarlarında **Dosya URL'lerine erişime izin ver** seçeneği açılmalıdır.
 - Gömülü videolarda iframe origin'ine de erişim gerekir; kısıtlı site izinleri kontrolü engelleyebilir.
 - Kapalı shadow root, canvas tabanlı player veya hızı sürekli zorlayan özel player'lar desteklenmeyebilir.
@@ -88,7 +90,7 @@ Bir video etkilenmiyorsa sekmeyi yenileyin, site erişimini doğrulayın ve play
 
 ## Geliştirme
 
-Node.js **22+**, Python **3.9+** ve varsayılan konumunda kurulu Microsoft Edge gerekir.
+Node.js **22+**, Python **3.9+** ve varsayılan konumunda kurulu Microsoft Edge gerekir. Başka bir Chromium browser için yolunu `TEMPO_BROWSER` ile verin.
 
 ```sh
 npm ci
@@ -96,11 +98,11 @@ npm test
 npm run package
 ```
 
-Test paketi **12 Edge integration test**, **4 başlangıç regression test** ve **1 dağıtım testi** içerir. Gerçek playback, tekrar play, hız sıfırlamaları, medya değişimi, yeni videolar, iframe, açık shadow DOM, ayarların geri yüklenmesi, kısayollar, browser yeniden açıldığında kalıcılık, paket içeriği ve tekrarlanabilir arşiv üretimi doğrulanır.
+Test paketi gerçek browser'da **13 integration test**, **4 başlangıç regression test**, **3 çeviri testi** ve **1 dağıtım testi** içerir. CI her pull request'te hepsini Microsoft Edge'de çalıştırır. Gerçek playback, tekrar play, hız sıfırlamaları, medya değişimi, yeni videolar, iframe, açık shadow DOM, ayarların geri yüklenmesi, kısayollar, browser yeniden açıldığında kalıcılık, paket içeriği ve tekrarlanabilir arşiv üretimi doğrulanır.
 
-Testler ayrı bir geçici Edge profili kullanır ve sonrasında siler; kişisel browser profilinize dokunmaz. Üretilmiş küçük WebM fixture repoya dahildir; test için FFmpeg gerekmez.
+Testler ayrı bir geçici browser profili kullanır ve sonrasında siler; kişisel browser profilinize dokunmaz. Üretilmiş küçük WebM fixture repoya dahildir; test için FFmpeg gerekmez.
 
-Paketleme sonucunda `dist/tempo/` yüklenebilir klasörü, `dist/tempo-edge-1.0.1.zip` paylaşılabilir paketi ve SHA-256 doğrulaması için `dist/tempo-edge-1.0.1.zip.sha256` dosyası oluşur. İkonları yeniden üretmek için `python3 scripts/icons.py` çalıştırabilirsiniz.
+Paketleme sonucunda `dist/tempo/` yüklenebilir klasörü, `dist/tempo-edge-1.1.0.zip` paylaşılabilir paketi ve SHA-256 doğrulaması için `dist/tempo-edge-1.1.0.zip.sha256` dosyası oluşur. İkonları yeniden üretmek için `python3 scripts/icons.py` çalıştırabilirsiniz.
 
 ### JitPack dağıtımı
 
@@ -108,10 +110,10 @@ Paketleme sonucunda `dist/tempo/` yüklenebilir klasörü, `dist/tempo-edge-1.0.
 
 JitPack, `jitpack.yml` içindeki custom build ile extension'ı **ZIP artifact** olarak paketler. Bu isteğe bağlı bir indirme kanalıdır; extension yine Edge'de **Load unpacked** ile yüklenir. Build, Python ve Maven kullanır; Node.js veya browser test bağımlılıkları gerektirmez.
 
-Artifact koordinatları `com.github.halilozel1903:tempo-video-speed-controller:<tag>`, türü `zip` olur. Örneğin v1.0.1 için:
+Artifact koordinatları `com.github.halilozel1903:tempo-video-speed-controller:<tag>`, türü `zip` olur. Örneğin v1.1.0 için:
 
 ```text
-https://jitpack.io/com/github/halilozel1903/tempo-video-speed-controller/v1.0.1/tempo-video-speed-controller-v1.0.1.zip
+https://jitpack.io/com/github/halilozel1903/tempo-video-speed-controller/v1.1.0/tempo-video-speed-controller-v1.1.0.zip
 ```
 
 Durum rozeti JitPack build geçmişine yönlendirir. Build logları ve indirme erişimi JitPack tarafından yönetilir. [GitHub release](https://github.com/halilozel1903/tempo-video-speed-controller/releases/latest) ayrı bir indirme kanalı sunar.

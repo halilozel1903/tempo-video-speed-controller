@@ -1,11 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Tempo — Video Speed Controller",
-  "version": "1.0.1",
-  "description": "Seçtiğiniz video hızını hatırlar; her oynatmada ve yeni videoda otomatik uygular.",
+  "minimum_chrome_version": "110",
+  "name": "__MSG_extensionName__",
+  "default_locale": "en",
+  "version": "1.1.0",
+  "description": "__MSG_extensionDescription__",
   "permissions": ["storage"],
   "action": {
-    "default_title": "Tempo — Video hızı",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html",
     "default_icon": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"}
   },

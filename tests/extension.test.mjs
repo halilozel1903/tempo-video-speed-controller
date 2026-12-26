@@ -14,6 +14,8 @@ const defaults = { speed: 1.5, enabled: true, lockSpeed: true, preservePitch: tr
 const html = `<!doctype html><html><head><title>Tempo playback fixture</title></head>
 <body><h1>Tempo playback fixture</h1><video id="main" src="/sample.webm" muted loop controls></video>
 <input aria-label="Typing area"><div id="host"></div></body></html>`;
+// The tests run in Microsoft Edge. TEMPO_BROWSER can be the path of another Chromium browser.
+const browserPath = process.env.TEMPO_BROWSER;
 let server, server2, origin, otherOrigin, context, popup, profile;
 const errors = [];
 
@@ -32,11 +34,12 @@ async function serve() {
   return instance;
 }
 
-async function launch() {
+async function launch(language = 'en-US') {
   context = await chromium.launchPersistentContext(profile, {
-    channel: 'msedge', headless: true,
+    ...(browserPath ? { executablePath: browserPath } : { channel: 'msedge' }), headless: true, locale: language,
+    env: { ...process.env, LANGUAGE: language.replace('-', '_') },
     ignoreDefaultArgs: ['--disable-extensions'],
-    args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`, '--autoplay-policy=no-user-gesture-required'],
+    args: [`--lang=${language}`, `--disable-extensions-except=${root}`, `--load-extension=${root}`, '--autoplay-policy=no-user-gesture-required'],
     viewport: { width: 1000, height: 720 },
   });
   context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
@@ -63,7 +66,7 @@ async function expectRate(page, value, selector = 'video') {
   }, { selector, value }, { timeout: 7000 });
 }
 
-describe('Tempo in real Microsoft Edge', { concurrency: false, timeout: 120000 }, () => {
+describe('Tempo in a real browser', { concurrency: false, timeout: 120000 }, () => {
   before(async () => {
     await mkdir(join(root, 'build'), { recursive: true });
     profile = await mkdtemp(join(tmpdir(), 'tempo-edge-test-'));
@@ -218,7 +221,7 @@ describe('Tempo in real Microsoft Edge', { concurrency: false, timeout: 120000 }
     await popup.locator('#decrease').click();
     await expectRate(page, 2);
     await popup.setViewportSize({ width: 364, height: 620 });
-    await popup.screenshot({ path: join(root, 'build/popup.png'), fullPage: true, animations: 'disabled' });
+    await popup.screenshot({ path: join(root, 'build/tempo-popup.png'), fullPage: true, animations: 'disabled' });
   });
 
   it('supports shortcuts, clamps limits, and does not intercept text inputs', async () => {
@@ -257,13 +260,27 @@ describe('Tempo in real Microsoft Edge', { concurrency: false, timeout: 120000 }
     await popup.waitForFunction(() => document.getElementById('speed-value').textContent === '1.75');
   });
 
-  it('remembers the chosen speed after restarting Edge', async () => {
+  it('remembers the chosen speed after a restart', async () => {
     await settings({ speed: 2.75 });
     await context.close();
     await launch();
     const page = await openVideo();
     await expectRate(page, 2.75);
     assert.equal(await popup.locator('#speed-value').innerText(), '2.75');
+  });
+
+  it('speaks the language of the browser', async () => {
+    assert.equal(await popup.locator('#status').innerText(), 'READY FOR EVERY VIDEO');
+    assert.equal(await popup.locator('#increase').getAttribute('aria-label'), 'Faster');
+    await context.close();
+    await launch('tr');
+    await settings({ speed: 2 });
+    await popup.waitForFunction(() => document.getElementById('speed-value').textContent === '2');
+    assert.equal(await popup.evaluate(() => document.documentElement.lang), 'tr');
+    assert.equal(await popup.locator('#status').innerText(), 'TÜM VİDEOLAR İÇİN HAZIR');
+    assert.equal(await popup.locator('#increase').getAttribute('aria-label'), 'Hızı artır');
+    await popup.setViewportSize({ width: 364, height: 620 });
+    await popup.screenshot({ path: join(root, 'build/tempo-popup-tr.png'), fullPage: true, animations: 'disabled' });
     assert.deepEqual(errors, [], 'No uncaught page or popup errors');
   });
 });

@@ -32,9 +32,10 @@ Remove personal information, authentication details, and private URLs from scree
 - Avoid runtime dependencies, analytics, and additional extension permissions unless the change has a clear, documented need.
 - Explain the behavior change and how you verified it. Include a screenshot when changing the popup.
 - Run `npm test` and `npm run package` before submitting.
+- Add new texts of the panel to every file in `_locales`.
 - Update both README language versions when changing user-facing behavior.
 
-The integration tests use a temporary Edge profile. The included WebM fixture is generated test media and does not contain third-party footage.
+The integration tests use a temporary browser profile. The included WebM fixture is generated test media and does not contain third-party footage.
 
 ## License
 
